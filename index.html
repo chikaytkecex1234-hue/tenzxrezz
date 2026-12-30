@@ -39,13 +39,25 @@
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation: pulse 1.6s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
-    .controls { display: flex; gap: 6px; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .icon-btn {
       background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.25);
       color: #bae6fd; border-radius: 999px; padding: 5px 10px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
     }
-    .icon-btn.active { background: rgba(2, 132, 199, 0.5); color: #fff; border-color: #7dd3fc; }
-    .header { text-align: center; margin-bottom: 24px; }
+    .icon-btn.active { background: rgba(2, 132, 199, 0.65); color: #fff; border-color: #7dd3fc; }
+    .audio-bar {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+      padding: 9px 12px; border-radius: 14px;
+      background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(56, 189, 248, 0.2);
+      font-size: 0.74rem; color: #bae6fd;
+    }
+    .audio-bar input[type="range"] { flex: 1; accent-color: #38bdf8; cursor: pointer; }
+    .audio-file-btn {
+      padding: 5px 9px; border-radius: 9px; border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(14, 165, 233, 0.2); color: #fff; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .header { text-align: center; margin-bottom: 22px; }
     .title {
       font-family: 'Orbitron', sans-serif; font-size: 1.55rem; font-weight: 900; letter-spacing: 0.08em; line-height: 1.25;
       background: linear-gradient(90deg, #ffffff 0%, #38bdf8 50%, #818cf8 100%);
@@ -113,9 +125,18 @@
     <div class="top-bar">
       <div class="status-pill"><span class="dot"></span><span id="device-status">Online</span></div>
       <div class="controls">
-        <button class="icon-btn" id="bgm-toggle" onclick="toggleBgm()">🎵 BGM: OFF</button>
+        <button class="icon-btn" id="bgm-toggle" onclick="toggleBgm()">🎵 Lagu: OFF</button>
         <button class="icon-btn active" id="sound-toggle" onclick="toggleSound()">🔊 SFX: ON</button>
       </div>
+    </div>
+
+    <div class="audio-bar">
+      <span id="track-label">Vol</span>
+      <input type="range" id="vol-slider" min="0" max="100" value="75" oninput="setVolume(this.value)" />
+      <label class="audio-file-btn">
+        MP3
+        <input type="file" id="mp3-input" accept="audio/*" hidden onchange="loadLocalMp3(this)" />
+      </label>
     </div>
 
     <header class="header">
@@ -124,27 +145,38 @@
     </header>
 
     <div class="btn-list">
-      <button class="action-btn" onclick="openTikTokID()">
+      <a class="action-btn" href="https://www.tiktok.com/@sba.chika.yt8" target="_blank" rel="noopener noreferrer" onclick="return openTikTokProfile(event)">
         <div class="btn-info">
           <div class="btn-icon">🎵</div>
           <div>
-            <span class="btn-title">Buka TikTok Indonesia</span>
-            <span class="btn-desc">@sbachikayt8</span>
+            <span class="btn-title">Buka Profil TikTok</span>
+            <span class="btn-desc">@sba.chika.yt8</span>
           </div>
         </div>
-        <span class="badge">ID / WEB</span>
-      </button>
+        <span class="badge">PROFIL</span>
+      </a>
 
-      <button class="action-btn" onclick="openWhatsAppChannel()">
+      <a class="action-btn" href="https://whatsapp.com/channel/0029VbCo7shISTkLZrUVWg0D" target="_blank" rel="noopener noreferrer" onclick="ensureAudio(); playClick(); showToast('Membuka TENZXREZZ PROJECTS...')">
         <div class="btn-info">
           <div class="btn-icon">📢</div>
           <div>
             <span class="btn-title">SALURAN</span>
-            <span class="btn-desc">Saluran WhatsApp Indonesia</span>
+            <span class="btn-desc">Ikuti saluran TENZXREZZ PROJECTS di WhatsApp</span>
           </div>
         </div>
         <span class="badge">WA ID</span>
-      </button>
+      </a>
+
+      <a class="action-btn" href="https://sociabuzz.com/sbachikayt8" target="_blank" rel="noopener noreferrer" onclick="ensureAudio(); playClick(); showToast('Membuka halaman Support...')">
+        <div class="btn-info">
+          <div class="btn-icon">💙</div>
+          <div>
+            <span class="btn-title">SUPPORT</span>
+            <span class="btn-desc">SociaBuzz • sbachikayt8</span>
+          </div>
+        </div>
+        <span class="badge">DONASI</span>
+      </a>
 
       <a class="action-btn" href="https://www.mediafire.com/file/nyot1fa4oktjyn0/TENZXREZZ+V2.0.4+BY+REZZFFORRMEE.zip/file" target="_blank" rel="noopener noreferrer" onclick="ensureAudio(); playClick(); showToast('Membuka MediaFire...')">
         <div class="btn-info">
@@ -170,7 +202,7 @@
     </div>
 
     <div class="tools-grid">
-      <button class="tool-btn" onclick="copyText('@sbachikayt8', 'Username TikTok disalin!')">📋 Salin TikTok</button>
+      <button class="tool-btn" onclick="copyText('@sba.chika.yt8', 'Username TikTok disalin!')">📋 Salin TikTok</button>
       <button class="tool-btn" onclick="copyText('https://whatsapp.com/channel/0029VbCo7shISTkLZrUVWg0D', 'Link saluran WA disalin!')">📋 Salin Saluran</button>
       <button class="tool-btn" onclick="copyText('com.tenzrezz.xxx', 'Package name disalin!')">📋 Salin Package</button>
     </div>
@@ -184,9 +216,10 @@
   <div class="modal-backdrop" id="local-modal">
     <div class="modal">
       <h3>APK Belum Terbuka</h3>
-      <p>Aplikasi <b>com.tenzrezz.xxx</b> belum rilis di Play Store, jadi tombol ini tidak membuka Play Store. Pastikan APK sudah terpasang atau ambil file ZIP-nya.</p>
+      <p>Browser memblokir peluncuran <b>com.tenzrezz.xxx</b> tanpa Play Store. Coba skema <b>tenzxrezz://</b> (jika sudah ada di APK) atau buka aplikasinya dari <i>app drawer</i> HP.</p>
       <div class="modal-actions">
-        <a class="modal-btn" href="https://www.mediafire.com/file/nyot1fa4oktjyn0/TENZXREZZ+V2.0.4+BY+REZZFFORRMEE.zip/file" target="_blank" rel="noopener noreferrer">Download ZIP MediaFire</a>
+        <button class="modal-btn" onclick="tryCustomSchemeOnly()">Coba tenzxrezz://open</button>
+        <a class="modal-btn secondary" href="https://www.mediafire.com/file/nyot1fa4oktjyn0/TENZXREZZ+V2.0.4+BY+REZZFFORRMEE.zip/file" target="_blank" rel="noopener noreferrer">Download ZIP MediaFire</a>
         <button class="modal-btn secondary" onclick="copyText('com.tenzrezz.xxx', 'Package disalin!')">Salin com.tenzrezz.xxx</button>
         <button class="modal-btn secondary" onclick="closeModal()">Tutup</button>
       </div>
@@ -199,73 +232,130 @@
     const isAndroid = /Android/i.test(navigator.userAgent);
     document.getElementById('device-status').textContent = isAndroid ? 'Android Ready' : 'Web Mode';
 
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clock').textContent =
-        now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) + ' WIB';
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let audioCtx = null;
+    let masterGain = null;
     let sfxEnabled = true;
     let bgmEnabled = false;
     let bgmTimer = null;
-    let noteStep = 0;
-    const notes = [220, 261.63, 329.63, 392.0, 329.63, 261.63];
+    let step = 0;
+
+    const customAudio = new Audio();
+    customAudio.loop = true;
+    customAudio.volume = 0.75;
+    let hasCustomMp3 = false;
+
+    const melody = [329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 440.00, 523.25];
+    const bassLine = [110.00, 110.00, 146.83, 146.83, 164.81, 164.81, 130.81, 130.81];
 
     function ensureAudio() {
       if (!AudioCtx) return null;
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.75;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
+    }
+
+    function setVolume(val) {
+      const v = Math.max(0, Math.min(1, Number(val) / 100));
+      customAudio.volume = v;
+      if (masterGain && audioCtx) masterGain.gain.setValueAtTime(v, audioCtx.currentTime);
+    }
+
+    function loadLocalMp3(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (customAudio.src && customAudio.src.startsWith('blob:')) URL.revokeObjectURL(customAudio.src);
+      customAudio.src = URL.createObjectURL(file);
+      hasCustomMp3 = true;
+      document.getElementById('track-label').textContent = file.name.slice(0, 14);
+      stopSynthLoop();
+      customAudio.play().then(() => {
+        bgmEnabled = true;
+        const btn = document.getElementById('bgm-toggle');
+        btn.classList.add('active');
+        btn.textContent = '🎵 Lagu: ON';
+        showToast('Memutar MP3 lokal');
+      }).catch(() => showToast('Tap tombol Lagu: ON untuk memutar'));
     }
 
     function playClick() {
       if (!sfxEnabled) return;
       const ctx = ensureAudio();
-      if (!ctx) return;
+      if (!ctx || !masterGain) return;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(640, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.14, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(); osc.stop(ctx.currentTime + 0.09);
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(760, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + 0.06);
+      gain.gain.setValueAtTime(0.16, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start(); osc.stop(ctx.currentTime + 0.07);
     }
 
-    function playBgmNote() {
-      if (!bgmEnabled) return;
+    function playSynthTick() {
       const ctx = ensureAudio();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[noteStep % notes.length];
-      noteStep++;
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.045, ctx.currentTime + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.42);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(); osc.stop(ctx.currentTime + 0.44);
+      if (!ctx || !masterGain) return;
+      const now = ctx.currentTime;
+      const i = step % melody.length;
+
+      const lead = ctx.createOscillator();
+      const leadGain = ctx.createGain();
+      lead.type = 'sawtooth';
+      lead.frequency.setValueAtTime(melody[i], now);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1800, now);
+
+      leadGain.gain.setValueAtTime(0.001, now);
+      leadGain.gain.linearRampToValueAtTime(0.18, now + 0.02);
+      leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+      lead.connect(filter); filter.connect(leadGain); leadGain.connect(masterGain);
+      lead.start(now); lead.stop(now + 0.26);
+
+      const bass = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bass.type = 'triangle';
+      bass.frequency.setValueAtTime(bassLine[i], now);
+      bassGain.gain.setValueAtTime(0.28, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+      bass.connect(bassGain); bassGain.connect(masterGain);
+      bass.start(now); bass.stop(now + 0.31);
+      step++;
+    }
+
+    function startSynthLoop() {
+      stopSynthLoop();
+      ensureAudio();
+      playSynthTick();
+      bgmTimer = setInterval(playSynthTick, 280);
+    }
+
+    function stopSynthLoop() {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
     }
 
     function toggleBgm() {
-      bgmEnabled = !bgmEnabled;
       const btn = document.getElementById('bgm-toggle');
-      btn.classList.toggle('active', bgmEnabled);
-      btn.textContent = bgmEnabled ? '🎵 BGM: ON' : '🎵 BGM: OFF';
-      if (bgmEnabled) {
-        ensureAudio();
-        playBgmNote();
-        bgmTimer = setInterval(playBgmNote, 460);
-        showToast('Lagu latar aktif');
+      if (!bgmEnabled) {
+        bgmEnabled = true;
+        btn.classList.add('active');
+        btn.textContent = '🎵 Lagu: ON';
+        if (hasCustomMp3) { customAudio.play().catch(() => {}); showToast('Lagu MP3 aktif'); }
+        else { startSynthLoop(); showToast('Lagu synth aktif (bisa ganti MP3)'); }
       } else {
-        clearInterval(bgmTimer);
-        showToast('Lagu latar dimatikan');
+        bgmEnabled = false;
+        btn.classList.remove('active');
+        btn.textContent = '🎵 Lagu: OFF';
+        stopSynthLoop(); customAudio.pause();
+        showToast('Lagu dimatikan');
       }
     }
 
@@ -286,67 +376,37 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
     }
 
-    function openTikTokID() {
+    function openTikTokProfile(event) {
       ensureAudio(); playClick();
-      const username = 'sbachikayt8';
-      const webUrl = `https://www.tiktok.com/@${username}`;
-      showToast(`Membuka TikTok @${username}...`);
-      if (isAndroid) {
-        window.location.href = `intent://www.tiktok.com/@${username}#Intent;scheme=https;action=android.intent.action.VIEW;end`;
-        setTimeout(() => { if (!document.hidden) window.open(webUrl, '_blank'); }, 1200);
-      } else {
-        window.open(webUrl, '_blank');
-      }
+      const handle = '@sba.chika.yt8';
+      const webUrl = `https://www.tiktok.com/${handle}`;
+      showToast(`Membuka profil TikTok ${handle}...`);
+      if (!isAndroid) return true;
+      event.preventDefault();
+      window.location.href = `intent://www.tiktok.com/${handle}#Intent;scheme=https;action=android.intent.action.VIEW;end`;
+      setTimeout(() => { if (!document.hidden) window.open(webUrl, '_blank', 'noopener,noreferrer'); }, 1200);
+      return false;
     }
 
-    function openWhatsAppChannel() {
+    function tryCustomSchemeOnly() {
       ensureAudio(); playClick();
-      const channelUrl = 'https://whatsapp.com/channel/0029VbCo7shISTkLZrUVWg0D';
-      showToast('Membuka Saluran WhatsApp Indonesia...');
-      if (isAndroid) {
-        window.location.href = 'intent://whatsapp.com/channel/0029VbCo7shISTkLZrUVWg0D#Intent;scheme=https;package=com.whatsapp;action=android.intent.action.VIEW;end';
-        setTimeout(() => { if (!document.hidden) window.open(channelUrl, '_blank'); }, 1200);
-      } else {
-        window.open(channelUrl, '_blank');
-      }
+      showToast('Mencoba tenzxrezz://open...');
+      window.location.href = 'tenzxrezz://open';
     }
 
     function openTenzxrezzApp() {
       ensureAudio(); playClick();
-      const pkg = 'com.tenzrezz.xxx';
-      if (!isAndroid) {
-        document.getElementById('local-modal').classList.add('show');
-        return;
-      }
-      let opened = false;
-      const onHide = () => { if (document.hidden) opened = true; };
-      document.addEventListener('visibilitychange', onHide, { once: true });
-
-      const iframe = document.createElement('iframe');
-      iframe.style.display = 'none';
-      iframe.src = 'tenzxrezz://open';
-      document.body.appendChild(iframe);
-
-      setTimeout(() => {
-        if (!opened) {
-          window.location.href = `intent://launch#Intent;package=${pkg};action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end`;
-        }
-      }, 250);
-
-      setTimeout(() => {
-        document.removeEventListener('visibilitychange', onHide);
-        if (document.body.contains(iframe)) document.body.removeChild(iframe);
-        if (!opened) document.getElementById('local-modal').classList.add('show');
-      }, 1700);
+      if (!isAndroid) { document.getElementById('local-modal').classList.add('show'); return; }
+      window.location.href = 'tenzxrezz://open';
+      setTimeout(() => { if (!document.hidden) document.getElementById('local-modal').classList.add('show'); }, 900);
     }
 
     function closeModal() { document.getElementById('local-modal').classList.remove('show'); }
 
     function copyText(text, msg) {
       ensureAudio(); playClick();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg));
-      } else {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
+      else {
         const ta = document.createElement('textarea');
         ta.value = text; document.body.appendChild(ta); ta.select();
         document.execCommand('copy'); document.body.removeChild(ta);
@@ -373,19 +433,4 @@
         if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(125, 211, 252, ${p.a})`; ctx.fill();
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j], dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 110) {
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.14 * (1 - dist / 110)})`;
-            ctx.lineWidth = 0.8; ctx.stroke();
-          }
-        }
-      });
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
-</body>
-</html>
+        ctx.fillStyle
